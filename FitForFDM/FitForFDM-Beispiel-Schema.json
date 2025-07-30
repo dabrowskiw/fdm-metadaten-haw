@@ -1,0 +1,185 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "http://example.com/example.json",
+    "type": "object",
+    "default": {},
+    "title": "HTW Core Metadata Schema",
+    "description": "This is a json-schema trying to capture all metadata fields necessary for a HTW registered publication record. Can be enacted as an interactive form at: https://rjsf-team.github.io/react-jsonschema-form/",
+    "required": [
+        "Title",
+        "Authors",
+        "PID",
+        "License",
+        "Publication date",
+        "Publisher"
+    ],
+    "properties": {
+        "Title": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/textualitem"
+            },
+            "description": "The title of the record. Can be submitted in several language versions."
+        },
+        "Authors": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/author"
+            },
+            "description": "The list of authors."
+        },
+        "PID": {
+            "type": "string",
+            "title": "Persistent identifier",
+            "description": "The identifier of the record."
+        },
+        "License": {
+            "type": "string",
+            "examples": [
+                "CC0",
+                "CC-BY",
+                "CC-BY-NC",
+                "GPL"
+            ]
+        },
+        "Publication Date": {
+            "type": "string",
+            "format": "date"
+        },
+        "Publisher": {
+            "type": "string"
+        },
+        "Abstract": {
+            "type": "array",
+            "items": {
+                "$ref": "#/$defs/textualitem"
+            },
+            "description": "Relatively short description of the published record. Can be submitted in several language versions."
+        },
+        "Fächer": {
+            "type": "array",
+            "description": "Fächer nach der HTW Fachsystematik.",
+            "items": {
+                "$ref": "#/$defs/Fach"
+            }
+        }
+    },
+    "$defs": {
+        "textualitem": {
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string"
+                },
+                "language": {
+                    "type": "string",
+                    "description": "Language as defined in some ISO standard."
+                }
+            }
+        },
+        "contributionlevel": {
+            "type": "string",
+            "enum": [
+                "Conceptualization",
+                "Data curation",
+                "Formal analysis",
+                "Funding acquisition",
+                "Investigation",
+                "Methodology",
+                "Project administration",
+                "Resources",
+                "Software",
+                "Supervision",
+                "Validation",
+                "Visualization",
+                "Writing – original draft",
+                "Writing – review & editing"
+            ]
+        },
+        "person": {
+            "type": "object",
+            "title": "",
+            "required": [
+                "firstname",
+                "lastname"
+            ],
+            "properties": {
+                "firstname": {
+                    "type": "string",
+                    "title": "First names",
+                    "description": "All names of the person preceding the last name."
+                },
+                "lastname": {
+                    "type": "string",
+                    "title": "Last name"
+                },
+                "ORCID": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{4}-[0-9]{4}-[0-9]{3}[0-9]|X$",
+                    "description": "Open Researcher and Contributor ID (can be acquired here: https://orcid.org/)."
+                },
+                "ROR": {
+                    "type": "string",
+                    "format": "uri",
+                    "title": "Institution identifier",
+                    "description": "An identifier from the Research Organization Registry https://ror.org/ (takes a while to find a searched term). By default the ROR of HTW Berlin.",
+                    "default": "https://ror.org/01xzwj424"
+                },
+                "Affiliation": {
+                    "type": "string",
+                    "description": "default value proposed based on ROR, but editable",
+                    "default": "Hochschule für Technik und Wirtschaft Berlin (HTW Berlin)"
+                }
+            }
+        },
+        "author": {
+            "type": "object",
+            "properties": {
+                "person": {
+                    "$ref": "#/$defs/person"
+                },
+                "contributions": {
+                    "type": "array",
+                    "title": "Contributions",
+                    "description": "Contributions of the author. Beitrag nach CReDIT-Systematik (Contributor Role Taxonomy), siehe https://credit.niso.org/",
+                    "items": {
+                        "$ref": "#/$defs/contributionlevel"
+                    }
+                }
+            }
+        },
+        "Fach": {
+            "type": "string",
+            "description": "Fächersystematik für xy",
+            "enum": [
+                "Bauingenieurwesen",
+                "Biologie (u. a. Biotechnologie)",
+                "Chemie",
+                "Elektrotechnik & Informationstechnik",
+                "Facility Management / WIW mit wirtschaftswiss. SP",
+                "Game Design",
+                "Gender & Diversity Studies",
+                "Geschichte (u.a. Archäologie)",
+                "Gestaltung",
+                "Informatik",
+                "Informations- & Bibliothekswissenschaften",
+                "Ingenieurwesen allg. (u.a. Regenerative Energien)",
+                "Kommunikationswissenschaft",
+                "Kulturwissenschaften",
+                "Kunst, Kunstwissenschaft (u.a. Restaurierungskunde)",
+                "Maschinenbau / Verfahrenstechnik",
+                "Mathematik",
+                "Medienwissenschaft",
+                "Physik, Astronomie",
+                "Politikwissenschaft",
+                "Psychologie",
+                "Rechtswissenschaften",
+                "Sonstiges",
+                "Sozialwissenschaften",
+                "Verkehrstechnik",
+                "Wirtschaftsingenieurwesen mit ingenieurwiss. Schwerpunkt",
+                "Wirtschaftswissenschaften"
+            ]
+        }
+    }
+}
