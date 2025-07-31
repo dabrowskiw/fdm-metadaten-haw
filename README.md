@@ -1,6 +1,6 @@
 # fdm-metadaten-haw
 
-![How standards proliferate](https://xkcd.com/927)
+![Image](https://xkcd.com/927)
 
 ## Getting started
 
