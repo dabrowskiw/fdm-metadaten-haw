@@ -1,6 +1,28 @@
 # fdm-metadaten-haw
 
-![a comic](https://xkcd.com/927 "How standards proliferate")
+Nach der kurzen Einleitung von PD steht noch die Einleitung zur README-Erstellung und danach README-Template.
+
+## Kurze Einleitung von PD
+
+Ich habe mir die Repo-Struktur wie auf der [Abbildung](.RepoEntwurf.jpg) vorgestellt. 
+
+![Vorgeschlagene Struktur dieses Repository](.RepoEntwurf.jpg)
+
+Im Root-Ordner sollen alle typische Dateien vorhanden werden: README, LICENSE, Informationen über Autor\*innen, CONTRIBUTING guide, vorgeschlagene Zitation (kann in README gegeben werden). Da wir es möchten, dass zufällige Leute das Repository erweitern, brauchen wir höchstwahrscheinlich auch CODE_OF_CONDUCT und müssen wir einen Workflow definieren, nach dem die Beitrage aus unserer Seite bearbeitet und angenommen werden. Wichtig ist, dass alle Dokumente in Klartextformat geschrieben werden, damit sie mit Gitlab-Ansicht direkt gelesen werden können und ohne besondere Software erweitert werden können. Meine Empfehlung wäre [Gitlab-flavoured Markdown](https://docs.gitlab.com/user/markdown/).
+
+Die drei wichtige Ordner die ich erstellt habe sind: FitForFDM, Kernmetadaten und Fachmetadaten. 
+
+**FitForFDM**
+
+Ich habe gedacht, dass wir eine Erläuterung zum ursprünglichen Projekt geben sollen. Hier können wir die Idee von dem AP zu Metadatenmodellierung vorstellen und unsere Ergebnisse zur Verfügung stellen: eine Use-Case (die Suche nach geeigneten Standards im Kontext von einem konkreten Forschungsprojekt) sowie Beispiel-json, falls wir so etwas entwickeln (ich habe vorläufig die JSON-Schema, die wir früher erstellt haben, in diesem Ordner hinzugefügt).
+
+**Kernmetadaten**
+
+Da ganz viel Arbeit in die Entwicklung von Kerndatensatz für FDM an den HAWs investiert wurde, sollen wir auch zu dieser Teil eine Erläuterung/Einleitung erstellen und dann unsere Ergebnisse hier präsentieren. Es gab schon vor lange Zeit die Idee, die von uns als relevant ausgewählte Metadatenstandards in einer Tabelle zu vergleichen, darum habe ich eine Platzhalter-Datei [Kernmetadaten-Vergleich](./Kernmetadaten/Kernmetadaten-Vergleich) erstellt. Zusätzlich, [Kernmetadaten-Empfehlung](./Kernmetadaten/Kernmetadaten-Empfehlung) ist ein Platzhalter für das Endergebnis - die von uns Empfohlene liste von Metadatenfeldern, die für die Forschungsdaten aus HAWs relevant sein. Ich glaube, eine menschenlesbare Tabelle ist notwendig und eine JSON-Schema kann hinzugefügt werden.
+
+**Fachmetadaten**
+
+Ich habe mich gewundert, wie wir die ausgesuchte Standards sortieren wollen, damit sie für die andere nachnutzbar sind und nicht nur projekt-spezifisch gruppiert sind. Da wir an der HTW Berlin eh eine Fächersystematik nutzen, die auf der Systematik des Bundesamts basiert ist, habe ich gedacht, dass das unser Ausgangspunkt sein soll. Die Systematik wird ohne DOI veröffentlicht und immer nur die aktuellste Version auf der DESTATIS Webseite verfügbar ist, darum habe ich die [Version](./Fachmetadaten/DESTATIS_Faechersystematik2023.pdf), die wir benutzt haben, hochgeladen. Für jede Fächergruppe, die mit zweistelligem Kod bezeichnet ist, habe ich einen Ordner erstellt. Ob eine Gliederung in Unterordner stattfinden soll oder einfach separate Textdateien für einzelne Fachgebiete erstellt werden sollen ist noch zu entscheiden. 
 
 ## Getting started
 
